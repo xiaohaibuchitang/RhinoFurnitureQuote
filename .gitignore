@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.bak
+*.tmp
+*.log
+*.3dm*
+*.xlsx
+*.xlsm
+*.csv
+*.zip
+*.pptx
+*.docx
+.env
+.env.*
+OrfordSourceSnapshot.json
+.vscode/
+.idea/

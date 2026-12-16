@@ -1,0 +1,1 @@
+! _-ScriptEditor _Run "C:\RhinoScripts\RhinoFurnitureQuote_1_1_0\RhinoFurnitureQuote.py"
