@@ -53,7 +53,7 @@ def _load_bundled_module(name, filename):
 
 core = _load_bundled_module("Core", "FurnitureQuoteCore.py")
 core.pricebook = _load_bundled_module("PriceBook", "FurniturePriceBook.py")
-core.pricebook.migration = _load_bundled_module("OrfordMigration", "OrfordPriceMigration.py")
+core.pricebook.migration = _load_bundled_module("PriceMigration", "PriceMigration.py")
 catalog = _load_bundled_module('Catalog','FurnitureCatalog.py')
 core.pricebook.catalog = catalog
 policy = _load_bundled_module('Policy080','QuotePolicy080.py')

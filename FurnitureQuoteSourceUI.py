@@ -288,7 +288,7 @@ def install(h, base):
         def export_sources(self,sender=None,event=None):
             cols=['来源','项目','单位','原税率','工作税率','原输入/公式','原缓存','工作价','原日期/复核日期','复核说明']
             rows=[cols]+[[r['source'],r['name'],r['unit'],r.get('original_tax'),r['tax'],r['original'],r['cached'],r['value'],r['updated'],r.get('review_note','')] for r in self.library.get('source_prices',{}).values()]
-            self.write_csv('导出完整原表价格记录',rows,'Orford原表价格全集.csv')
+            self.write_csv('导出完整原表价格记录',rows,'原表价格全集.csv')
 
     h['SourcePriceEditor'],h['BoardCompositionEditor'],h['PackagingSelectionEditor'],h['SourceApplyEditor']=SourceEditor,BoardEditor,PackEditor,ApplyEditor
     return QuoteDialog

@@ -10,7 +10,7 @@ import datetime
 import json
 import QuotePolicy080 as policy
 import math
-import OrfordPriceMigration as migration
+import PriceMigration as migration
 import FurnitureCatalog as catalog
 import FurnitureBOMChoices as bomchoices
 
@@ -45,8 +45,37 @@ def numeric(value, title, minimum=0, optional=False):
     return result
 
 
+
+def _upgrade_template_fields(result):
+    # Use the shared prefix in pre-1.1 price libraries to preserve labor and carton rules.
+    quote = result.get('quote', {})
+    materials = result.get('materials', {})
+    for key in list(quote):
+        if not key.endswith('_counted') or key == 'template_counted':
+            continue
+        prefix = key[:-len('_counted')]
+        if not prefix or not isinstance(quote[key], list):
+            continue
+        rules = [result.get(section, {}) for section in ('settings', 'packaging')]
+        if not any(prefix + '090' in section for section in rules):
+            continue
+        quote.setdefault('template_counted', quote.pop(key))
+        for section in rules:
+            old = prefix + '090'
+            if old in section:
+                section.setdefault('template090', section.pop(old))
+        for row in materials.values():
+            old = prefix + '_known'
+            if old in row:
+                row.setdefault('template_known', row.pop(old))
+        meta = result.get('migration')
+        if isinstance(meta, dict):
+            meta.update(source_name='核价模板 V3.7F24', source_path='', snapshot_file='PricingSourceSnapshot.json')
+
+
 def normalize(library):
     result = copy.deepcopy(library)
+    _upgrade_template_fields(result)
     result["schema_version"] = "3.0" if result.get('migration') else "2.0"
     result.setdefault("purchases", {})
     processes = result.setdefault("processes", {})

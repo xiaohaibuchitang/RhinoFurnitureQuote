@@ -10,7 +10,7 @@ def install(h,base):
     api=h['auto_logic'];core=h['core'];book=core.pricebook;tools=h['PriceUITools']
     panel,label,grid,data=[tools[k] for k in ('panel','label','grid','data')]
     box=h['_textbox'];text=h['_object_user_text']
-    with open(os.path.join(h['SCRIPT_DIR'],'Orford090.json'),encoding='utf8') as f:source=json.load(f)
+    with open(os.path.join(h['SCRIPT_DIR'],'PricingRules090.json'),encoding='utf8') as f:source=json.load(f)
     ref=source['hardware']
     def choice(values,idx=0):
         a=F.DropDown()
@@ -552,7 +552,7 @@ def install(h,base):
             self.bom_grid.CellClick+=lambda s,e:self.mark_grid110(s,self.filtered)
             self.process_grid.SelectionChanged+=lambda s,e:self.mark_grid110(s,self.process_rows)
             self.Closed+=self.clear110
-            self.help_output.Text='纯板自动核算会按 2 个连接点/接面、常规工艺和新厚板四面封边预估。第三页检查补价。\n1.1.0　先选完整家具 → 识别整柜 → 在结构表修正 → 核对另补五金 → 保存。配置保存在当前对象组合，保存 3dm 后可复用。\n价格取 Orford 底表，五金数量为结构推算。配件单重需核实。\n'+self.help_output.Text
+            self.help_output.Text='纯板自动核算会按 2 个连接点/接面、常规工艺和新厚板四面封边预估。第三页检查补价。\n1.1.0　先选完整家具 → 识别整柜 → 在结构表修正 → 核对另补五金 → 保存。配置保存在当前对象组合，保存 3dm 后可复用。\n价格取自底表，五金数量为结构推算。配件单重需核实。\n'+self.help_output.Text
             self.bom_info.Text='点行高亮模型。几何工艺可改工序、用量、内外单价与人工。拼框按一扇计，竖槽另按米计。'
             self.old_info='先点“识别整柜”批量确认，再用“五金”改数量。双击原 BOM 改尺寸、采购和实际用量。'
         def key090(self):
@@ -740,7 +740,7 @@ def install(h,base):
                 if r['qty'] or r['state']!='按规则':
                     self.output.Text+='\n%s %g %s · %.4f / %.4f · %s %s %s'%(r['title'],r['qty'],r['unit'],*r['amounts'],r['state'],r['note'],'、'.join(r['missing']))
             self.output.Text+='\n用量依据：'+result['basis090']
-            self.output.Text+='\n\nOrford V3.7F24 · 核价总表 M18 / M23 · 计件板 %d\n'%result['labor_rule']['count']
+            self.output.Text+='\n\n核价模板 V3.7F24 · 核价总表 M18 / M23 · 计件板 %d\n'%result['labor_rule']['count']
             for l in result.get('hardware090',[]):
                 if l['qty'] or l['seen']:self.output.Text+='%s · %s · 已有 %g · 另补 %g 件 · %s · %s\n'%(l['family'],l['rule'],l['seen'],l['qty'],l['name'],l['source'])
     return Dialog

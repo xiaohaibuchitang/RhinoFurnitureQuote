@@ -268,6 +268,6 @@ def register(cat,lib,code,title,unit,rates):
     else:
         candidate,key=cat.add_entity(lib,'processes',code,dict(name=title,unit=unit,pricing_mode='split'))
     for field,rate in rates.items():
-        cat._append_quote(candidate,key,field,dict(amount=rate,unit=unit,basis='net',confirmed=True,supplier='用户录入 · 几何工艺',note='本机新增，非 Orford 原价'))
+        cat._append_quote(candidate,key,field,dict(amount=rate,unit=unit,basis='net',confirmed=True,supplier='用户录入 · 几何工艺',note='本机新增，非底表原价'))
     return cat.apply(candidate)
 

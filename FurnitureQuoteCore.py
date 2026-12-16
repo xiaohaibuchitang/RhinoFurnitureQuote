@@ -424,7 +424,7 @@ def _expand_board_items(board_rows, batch_size, library):
                          if row.get("weight_override_kg") is not None else volume * density) * quantity
         group_key = (material_name, spec["thickness_mm"], _text(row.get("finish")), _text(row.get("grain"), "不限"))
         allowance=len(EDGE_RULES[edge_rule][2])*library.get('settings',{}).get('edge_extra_mm',8.0)/1000.0
-        total_edge_m[group_key] += edge_m * quantity-(allowance*(quantity-1) if library.get('settings',{}).get('orford090') else 0)
+        total_edge_m[group_key] += edge_m * quantity-(allowance*(quantity-1) if library.get('settings',{}).get('template090') else 0)
         per_product_parts += quantity
         if source_material != material_name:
             remapped[(source_material, material_name)] += 1
@@ -536,7 +536,7 @@ def calculate_quote(board_rows, library, batch_size=1, packaging=None, extras=No
         length = edge_length_m(row['length_mm'],row['width_mm'],row.get('edge_rule','无'),settings.get('edge_extra_mm',8.0))*positive_integer(row.get('quantity',1),'BOM数量')
         if row.get('edge_rule')=='4边' and row.get('perimeter110'):
             length=(row['perimeter110']+4*settings.get('edge_extra_mm',8.0))/1000*positive_integer(row.get('quantity',1),'BOM数量')
-        if settings.get('orford090'):
+        if settings.get('template090'):
             length-=(positive_integer(row.get('quantity',1),'数量')-1)*len(EDGE_RULES[row.get('edge_rule') or '无'][2])*settings.get('edge_extra_mm',8.0)/1000
         if length <= EPS:continue
         pricing = edgepricing.resolve(row,material,library)

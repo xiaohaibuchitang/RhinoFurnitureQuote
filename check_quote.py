@@ -4,7 +4,7 @@ d=Path(__file__).resolve().parent
 sys.path.insert(0,str(d))
 import Cabinet090 as A, FurnitureQuoteCore as core, FurniturePriceBook as B, QuotePolicy080 as P
 lib=json.loads((d/'FurnitureQuotePriceLibrary.json').read_text(encoding='utf8'))
-ref=json.loads((d/'Orford090.json').read_text(encoding='utf8'))['hardware']
+ref=json.loads((d/'PricingRules090.json').read_text(encoding='utf8'))['hardware']
 checks={}
 def ok(k,v):
  checks[k]=bool(v)
@@ -32,7 +32,7 @@ ok('所有板种按原表计件',sum(P.counted(lib,k) for k,v in lib['materials'
 ok('背板不计件',not P.counted(lib,'参考·背板 2.5mm 密度板 单贴PU'))
 ok('原表人工换档',all(P.labor(lib['quote'],cnt)['internal']==val for cnt,val in [(20,1.2),(21,1.)]))
 ok('小件包装仅1和2件',all(math.isclose(P.labor(lib['quote'],cnt)['pack_internal'],2/1.13 if cnt in (1,2) else 0) for cnt in range(5)))
-ok('天地盖双盒',math.isclose(P.carton(dict(carton_mode080='天地盖',orford090=True),900,500,200),((1300*1400-900*500)+(1280*1370-890*490))/1e6))
+ok('天地盖双盒',math.isclose(P.carton(dict(carton_mode080='天地盖',template090=True),900,500,200),((1300*1400-900*500)+(1280*1370-890*490))/1e6))
 row=dict(part_id='T01',quantity=3,length_mm=800,width_mm=300,thickness_mm=18,material='参考·柜体 18mm 刨花板 双贴素色',edge_rule='4边',dimension_basis='FINISHED')
 lib['settings']['template_cut090']=True
 res=core.calculate_quote([row],lib,2,dict(length_mm=900,width_mm=500,height_mm=200))

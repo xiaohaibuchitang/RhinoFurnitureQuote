@@ -12,6 +12,6 @@ __pycache__/
 *.docx
 .env
 .env.*
-OrfordSourceSnapshot.json
+PricingSourceSnapshot.json
 .vscode/
 .idea/

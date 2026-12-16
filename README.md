@@ -2,7 +2,7 @@
 
 在 Rhino 8 里选中一套板式家具，插件按模型几何生成零件清单，推算五金、工艺和人工，模拟包装，估算重量及内外部含税出厂价。
 
-**内部使用。** 本仓库包含 Orford V3.7F24 历史价格数据，请保持私有。历史价格、建议五金和模拟包装均须复核后再用于正式报价。
+**内部使用。** 本仓库包含核价模板 V3.7F24 的历史价格数据，请保持私有。历史价格、建议五金和模拟包装均须复核后再用于正式报价。
 
 ## 安装与启动
 
@@ -29,7 +29,7 @@
 | RhinoPackOptimizer.py | 保留组合的包装模拟 |
 | FurnitureQuoteCore.py、QuotePolicy080.py | 按板厚排料、成本及报价规则 |
 | FurnitureQuotePriceLibrary.json | 运行使用的可编辑历史价格库 |
-| FurnitureCatalogIdentityMap.json、Orford090.json | 物料映射、五金及核价参考数据 |
+| FurnitureCatalogIdentityMap.json、PricingRules090.json | 物料映射、五金及核价参考数据 |
 
 文件名中的版本号表示模块引入时的版本，请保留这些文件。原始 Excel、独立整表快照和业务模型未纳入仓库。
 

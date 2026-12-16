@@ -1242,7 +1242,7 @@ def install(h):
             result["process_details"] = evaluation["details"]
             pack090=pricing_library['packaging']
             result['basis090']=('原表成品每边扣0.5mm' if pricing_library['settings'].get('template_cut090') else '成品按实际封边厚度扣减')+'，开料尺寸不扣；'+('泡沫 %g m³'%pack090['foam_m3_090'] if 'foam_m3_090' in pack090 else '泡沫按箱体积 %.2f%% 估算'%(100*pack090.get('foam_fill_ratio',0)))+'，护角 %g 件'%pack090.get('corner_count',0)
-            result.update(hardware090=self.hw090,structure090=[dict(id=x['id'],part=x['part'],kind=x['kind'],reason=x['why']) for x in self.items090],orford090=self.source090['sha256'],confirmed090=self.confirmed090)
+            result.update(hardware090=self.hw090,structure090=[dict(id=x['id'],part=x['part'],kind=x['kind'],reason=x['why']) for x in self.items090],template090=self.source090['sha256'],confirmed090=self.confirmed090)
             result["calculation_rules"] = "主体成本/(1-管理费率-利润率) + 独立部件*(1+独立管理费率)；以上合计再乘(1+销售税率)。工艺费与工艺人工各按每件工作量×单价×BOM数量。"
             self.issues = [issue for issue in self.issues if issue["kind"] != "报价待更新"]
             result.update(product_code=str(self.product_code.Text).strip(), package_source=packaging.get("source", ""),
@@ -1262,7 +1262,7 @@ def install(h):
             self.display_issues()
             result["quote_status"] = "不完整草稿" if incomplete or result["unplaced"] else "预估已计算（非工厂确认价）"
             if self.library.get('migration'):
-                result['price_source'] = 'Orford原表历史参考价；缺价/税率待确认不自动补0。'
+                result['price_source'] = '原表历史参考价；缺价/税率待确认不自动补0。'
                 if not incomplete and not result['unplaced']:
                     result['quote_status'] = '历史参考价预估（待工厂复核）'
             # Keep packing risks when quick recalculation reuses a valid layout.
@@ -1446,7 +1446,7 @@ def install(h):
             rows += [["封边计价来源（未税元/米）","零件","材料","来源","内部价","外部价","每套米数"]]
             rows += [["封边引用",e['part_id'],e['material'],e['source'],e['internal'],e['external'],e['length_m']] for e in r.get('edge_price_details',[])]
             rows += [['本次忽略（未解决）',i['kind'],i['object_id'],i['message']] for i in r.get('ignored_issues',[])]
-            rows += [['核算用量',r.get('basis090')],['Orford 原表 SHA256',r.get('orford090')],['补配五金','推算依据','应配','已有','另补件','原表位置','原未税单价','有效内价','有效外价','规格']]
+            rows += [['核算用量',r.get('basis090')],['原表 SHA256',r.get('template090')],['补配五金','推算依据','应配','已有','另补件','原表位置','原未税单价','有效内价','有效外价','规格']]
             rows += [[a['family'],a['rule'],a['need'],a['seen'],a['qty'],a['source'],a['net'],a['internal'],a['external'],a['name']] for a in r.get('hardware090',[])]
             rows += [['零件','几何依据 mm','工序来源','工序明细']]+[[x['part'],x['summary'],'人工' if x['manual'] else '自动',json.dumps(x['routes'],ensure_ascii=False)] for x in r.get('geometry110',[])]
             rows += h['kit100'].export(r.get('kit100',[]))

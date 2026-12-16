@@ -14,13 +14,13 @@ def amount(q,k,default=0):
     return n
 
 def counted(lib,name):
-    allowed=lib.get('quote',{}).get('orford_counted')
+    allowed=lib.get('quote',{}).get('template_counted')
     if not allowed:return True
     m=lib.get('materials',{}).get(name,{})
     base=m.get('catalog_plan',{}).get('base') or ''
     code=base.split(':',1)[-1] if base else name
     # New board codes outside the original table must be checked separately.
-    return code in allowed or (not m.get('orford_known') and not lib.get('materials',{}).get(code,{}).get('orford_known'))
+    return code in allowed or (not m.get('template_known') and not lib.get('materials',{}).get(code,{}).get('template_known'))
 
 def labor(q,count):
     threshold=amount(q,'labor_high_threshold',20)
@@ -44,7 +44,7 @@ def carton(p,l,w,h):
     mode=p.get('carton_mode080',BOX[0])
     if mode not in BOX:raise ValueError('请选择有效箱型')
     if mode==BOX[0]:return 2*(l*w+l*h+w*h)*amount(p,'carton_area_factor',1.08)/1e6
-    if mode==BOX[2] and p.get('orford090'):
+    if mode==BOX[2] and p.get('template090'):
         def area(a,b,c):return (a+2*c)*(2*b+2*c)-a*b
         if min(l-10,w-10,h-5)<=0:raise ValueError('天地盖外尺寸过小，请核对长宽高')
         return (area(l,w,h)+area(l-10,w-10,h-5))/1e6
